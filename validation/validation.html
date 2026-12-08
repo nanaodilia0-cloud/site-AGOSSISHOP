@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agossi Shop — Validation de commande</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="validation.css" />
+</head>
+<body>
+  <main class="checkout">
+
+    <nav class="steps" aria-label="Étapes de la commande">
+      <a class="step done" href="panier-complet.html"><i class="fa-solid fa-check"></i> Panier</a>
+      <i class="fa-solid fa-chevron-right sep"></i>
+      <span class="step current">2. Coordonnées &amp; paiement</span>
+      <i class="fa-solid fa-chevron-right sep"></i>
+      <span class="step">3. Confirmation</span>
+    </nav>
+
+    <header class="checkout-head">
+      <p class="eyebrow">Vous y êtes presque</p>
+      <h1>Un dernier pas, et c'est à vous.</h1>
+      <p class="lead">Retrouvez vos articles et finalisez votre commande en toute clarté.</p>
+    </header>
+
+    <div class="checkout-grid">
+
+      <!-- ============ COLONNE PRINCIPALE ============ -->
+      <div class="checkout-main">
+        <form id="checkout-form" class="checkout-form" action="#" method="post" novalidate>
+
+          <!-- Coordonnées -->
+          <section class="block">
+            <div class="block-head">
+              <h2>Vos coordonnées</h2>
+              <a class="link-small" href="compte.html">Déjà client ? Se connecter</a>
+            </div>
+            <p class="hint">Tous les champs marqués * sont obligatoires.</p>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="nom">Nom et prénom *</label>
+                <input id="nom" name="nom" type="text" placeholder="Votre nom complet" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="telephone">Téléphone *</label>
+                <input id="telephone" name="telephone" type="tel" placeholder="+229 01 00 00 00 00" autocomplete="tel" required />
+              </div>
+              <div class="field full">
+                <label for="email">Adresse email *</label>
+                <input id="email" name="email" type="email" placeholder="vous@exemple.bj" autocomplete="email" required />
+                <p class="hint">Votre confirmation et votre reçu PDF seront envoyés à cette adresse.</p>
+              </div>
+              <div class="field full">
+                <label for="livraison">Adresse de livraison *</label>
+                <textarea id="livraison" name="livraison" rows="3" placeholder="Quartier, rue et repère utile" autocomplete="street-address" required></textarea>
+              </div>
+              <div class="field">
+                <label for="ville">Ville *</label>
+                <input id="ville" name="ville" type="text" value="Cotonou" autocomplete="address-level2" required />
+              </div>
+              <div class="field">
+                <label for="zone">Zone de livraison *</label>
+                <select id="zone" name="zone" required>
+                  <option value="cotonou">Cotonou · 2 000 FCFA (exemple)</option>
+                  <option value="hors-cotonou">Hors Cotonou · à définir</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Compte -->
+          <section class="block">
+            <div class="info-box">
+              <h3>Votre compte, sans inscription préalable.</h3>
+              <p>Choisissez votre mot de passe ici. Votre compte sera créé automatiquement uniquement <strong>après</strong> paiement confirmé. Vous pourrez ensuite retrouver vos commandes, reçus et points.</p>
+            </div>
+            <div class="field top-gap">
+              <label for="password">Définir mon mot de passe *</label>
+              <input id="password" name="password" type="password" minlength="8" placeholder="Au moins 8 caractères" autocomplete="new-password" required />
+              <p class="hint">Au moins 12 caractères recommandés. Ne partagez jamais ce mot de passe.</p>
+            </div>
+          </section>
+
+          <!-- Paiement -->
+          <section class="block">
+            <h2>Votre moyen de paiement</h2>
+
+            <!-- Mobile Money -->
+            <label class="pay-card active" data-pay="momo">
+              <span class="pay-head">
+                <input type="radio" name="paiement" value="momo" checked />
+                <span class="pay-title">Mobile Money</span>
+                <span class="tag">Sélectionné</span>
+              </span>
+
+              <span class="pay-body">
+                <span class="chips">
+                  <label class="chip"><input type="radio" name="operateur" value="mtn" checked /><span>MTN MoMo</span></label>
+                  <label class="chip"><input type="radio" name="operateur" value="moov" /><span>Moov Money</span></label>
+                  <label class="chip"><input type="radio" name="operateur" value="celtiis" /><span>Celtiis Cash</span></label>
+                </span>
+
+                <span class="field momo-field">
+                  <span class="label-like">Numéro Mobile Money *</span>
+                  <input id="momo-tel" name="momo_telephone" type="tel" placeholder="+229 01 00 00 00 00" inputmode="tel" required />
+                  <span class="hint">Utilisez le numéro qui servira à autoriser le paiement.</span>
+                </span>
+              </span>
+            </label>
+
+            <!-- Carte -->
+            <label class="pay-card pay-simple" data-pay="carte">
+              <span class="pay-head">
+                <input type="radio" name="paiement" value="carte" />
+                <span class="pay-title">Carte bancaire · Visa / Mastercard</span>
+                <i class="fa-regular fa-credit-card pay-icon"></i>
+              </span>
+            </label>
+
+            <!-- PayPal -->
+            <label class="pay-card pay-simple" data-pay="paypal">
+              <span class="pay-head">
+                <input type="radio" name="paiement" value="paypal" />
+                <span class="pay-title">PayPal</span>
+                <i class="fa-solid fa-wallet pay-icon"></i>
+              </span>
+            </label>
+
+            <p class="secure-note">
+              <i class="fa-solid fa-lock"></i>
+              <span>Vous serez redirigé vers une page de paiement sécurisée pour autoriser 216 400 FCFA. Le prestataire de paiement définitif reste à valider. AgossiShop ne vous demande pas votre code secret Mobile Money.</span>
+            </p>
+
+            <label class="terms">
+              <input type="checkbox" name="cgv" required />
+              <span>J'ai lu et j'accepte les <a href="#">conditions générales de vente</a> et la <a href="#">politique de confidentialité</a>.</span>
+            </label>
+
+            <button class="pay-btn" type="submit">
+              Payer <span id="pay-total">216 400 FCFA</span>
+              <i class="fa-solid fa-lock"></i>
+            </button>
+
+            <p class="fineprint">Les frais de livraison de 2 000 FCFA sont des exemples à valider. Aucun compte n'est créé en cas d'échec ou d'abandon du paiement.</p>
+          </section>
+        </form>
+
+        <!-- État secondaire : échec du paiement (affiché à titre d'exemple) -->
+        <div class="state-label">État secondaire · exemple d'échec, distinct du formulaire normal</div>
+        <div class="alert-error" role="alert">
+          <div>
+            <strong>Le paiement n'a pas abouti.</strong>
+            <p>Solde Mobile Money insuffisant. Aucun débit confirmé, aucune commande validée. Votre panier est conservé : approvisionnez votre compte ou choisissez un autre moyen.</p>
+          </div>
+          <button class="btn-outline" type="button">Réessayer le paiement</button>
+        </div>
+      </div>
+
+      <!-- ============ RÉCAPITULATIF ============ -->
+      <aside class="summary" aria-label="Récapitulatif de la commande">
+        <h2>Votre commande</h2>
+
+        <div class="mini-item">
+          <img src="../images/frige.png" alt="Réfrigérateur 2 portes 350 L" />
+          <div>
+            <p class="item-name">Réfrigérateur 2 portes, 350 L</p>
+            <p class="meta">Quantité : 1</p>
+            <p class="item-price">189 900 FCFA</p>
+          </div>
+        </div>
+
+        <div class="mini-item">
+          <img src="../images/shoes.png" alt="Sneakers cuir collection urbaine" />
+          <div>
+            <p class="item-name">Sneakers cuir, collection urbaine</p>
+            <p class="meta">Quantité : 1</p>
+            <p class="item-price">24 500 FCFA</p>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div class="row"><span>Sous-total produits</span><strong>214 400 FCFA</strong></div>
+          <div class="row"><span>Livraison · Cotonou</span><strong>2 000 FCFA</strong></div>
+          <p class="row-note">Frais de livraison de démonstration, à valider selon la zone.</p>
+        </div>
+
+        <div class="grand-total">
+          <span>Total</span>
+          <strong>216 400 FCFA</strong>
+        </div>
+
+        <p class="secure"><i class="fa-solid fa-shield-halved"></i> Paiement en ligne sécurisé</p>
+
+        <div class="receipt-box">
+          <h3>Un reçu, une trace de votre achat.</h3>
+          <p>Après paiement confirmé : confirmation par email, reçu PDF et accès à votre espace client. Vos données ne sont pas affichées publiquement.</p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+</body>
+</html>

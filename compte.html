@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agossi Shop — Mon espace client</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="compte.css" />
+</head>
+<body>
+
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <a href="index.html">Accueil</a>
+    <span aria-hidden="true">/</span>
+    <span>Mon espace client</span>
+  </nav>
+
+  <div class="account">
+
+    <!-- ============ MENU LATÉRAL ============ -->
+    <aside class="sidebar">
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">AC</span>
+        <div>
+          <strong>Mon espace</strong>
+          <span>Client de démonstration</span>
+        </div>
+      </div>
+
+      <nav aria-label="Menu du compte">
+        <ul class="side-nav">
+          <li><a class="active" href="#vue" aria-current="page"><i class="fa-solid fa-table-cells-large"></i> Vue d'ensemble</a></li>
+          <li><a href="#commandes"><i class="fa-solid fa-box"></i> Mes commandes</a></li>
+          <li><a href="#commandes"><i class="fa-solid fa-file-arrow-down"></i> Mes reçus PDF</a></li>
+          <li><a href="#points"><i class="fa-solid fa-wand-magic-sparkles"></i> Mes points fidélité</a></li>
+          <li><a href="#adresse"><i class="fa-solid fa-location-dot"></i> Mes adresses</a></li>
+          <li><a href="parametres.html"><i class="fa-solid fa-sliders"></i> Paramètres</a></li>
+          <li class="logout"><a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Me déconnecter</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ============ CONTENU ============ -->
+    <main class="content" id="vue">
+
+      <header class="page-head">
+        <p class="eyebrow">Bienvenue chez vous</p>
+        <h1>Tout votre quotidien, au même endroit.</h1>
+        <p class="lead">Commandes, reçus et petits plus : gardez une vue claire sur vos achats.</p>
+        <p class="scenario">Scénario : client existant avec historique illustratif. Aucune donnée personnelle réelle.</p>
+      </header>
+
+      <!-- Commande en cours -->
+      <article class="card order-card">
+        <div class="order-top">
+          <div>
+            <p class="eyebrow-small">Commande en cours · 09 nov. 2026</p>
+            <h2>AGS-2026-000123</h2>
+          </div>
+          <span class="status status-progress">En préparation</span>
+        </div>
+
+        <div class="order-body">
+          <div class="thumbs">
+            <img src="images/frige.png" alt="Réfrigérateur 350 L" />
+            <img src="images/shoes.png" alt="Sneakers cuir" />
+          </div>
+          <div class="order-info">
+            <strong>2 articles · 216 400 FCFA</strong>
+            <p class="muted">Réfrigérateur 350 L et sneakers cuir</p>
+            <p class="ok-text">Paiement confirmé · Mobile Money</p>
+          </div>
+          <a class="btn-outline" href="suivi.html">Suivre ma commande</a>
+        </div>
+      </article>
+
+      <!-- Points et adresse -->
+      <div class="cards-row">
+        <section class="points-card" id="points" aria-labelledby="points-title">
+          <p class="eyebrow">Vos points fidélité</p>
+          <p class="points-value" id="points-title">464 points</p>
+          <p class="points-sum">250 points antérieurs nets + 214 points de cette commande.</p>
+          <p class="points-rule">1 point pour 1 000 FCFA de produits, hors livraison, arrondi à l'inférieur. 100 points = 500 FCFA. Règles de démonstration paramétrables.</p>
+          <a class="link-yellow" href="#points">Comprendre mes avantages <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </section>
+
+        <section class="card address-card" id="adresse" aria-labelledby="adresse-title">
+          <h2 id="adresse-title"><i class="fa-solid fa-location-dot"></i> Mon adresse</h2>
+          <span class="chip-soft">Adresse par défaut</span>
+          <p class="address-city">Cotonou, Bénin</p>
+          <p class="muted">Quartier et repère masqués dans cette maquette. Téléphone : +229 01 •• •• •• ••</p>
+          <a class="link-orange" href="#adresse">Modifier mon adresse <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </section>
+      </div>
+
+      <!-- Commandes et reçus -->
+      <section class="block" id="commandes" aria-labelledby="commandes-title">
+        <div class="section-head">
+          <h2 id="commandes-title">Mes commandes et reçus</h2>
+          <span class="muted small">Historique de démonstration</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="orders-table">
+            <caption class="sr-only">Liste de vos commandes et de leurs reçus</caption>
+            <thead>
+              <tr>
+                <th scope="col">Commande</th>
+                <th scope="col">Date</th>
+                <th scope="col">Total</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Reçu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Commande" class="strong">AGS-2026-000123</td>
+                <td data-label="Date">09/11/2026</td>
+                <td data-label="Total" class="strong">216 400 FCFA</td>
+                <td data-label="Statut"><span class="status status-progress">En préparation</span></td>
+                <td data-label="Reçu"><a class="pdf-link" href="#"><i class="fa-solid fa-file-arrow-down"></i> PDF</a></td>
+              </tr>
+              <tr>
+                <td data-label="Commande" class="strong">AGS-2026-000086</td>
+                <td data-label="Date">12/10/2026</td>
+                <td data-label="Total" class="strong">100 000 FCFA</td>
+                <td data-label="Statut"><span class="status status-done">Livrée</span></td>
+                <td data-label="Reçu"><a class="pdf-link" href="#"><i class="fa-solid fa-file-arrow-down"></i> PDF</a></td>
+              </tr>
+              <tr>
+                <td data-label="Commande" class="strong">AGS-2026-000041</td>
+                <td data-label="Date">03/09/2026</td>
+                <td data-label="Total" class="strong">250 000 FCFA</td>
+                <td data-label="Statut"><span class="status status-done">Livrée</span></td>
+                <td data-label="Reçu"><a class="pdf-link" href="#"><i class="fa-solid fa-file-arrow-down"></i> PDF</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Historique des points -->
+      <section class="block" aria-labelledby="histo-title">
+        <h2 id="histo-title">L'histoire de vos points</h2>
+
+        <ul class="history">
+          <li>
+            <time class="hist-time">09 nov.</time>
+            <span class="hist-text">Achat AGS-2026-000123 · produits uniquement</span>
+            <span class="hist-pts plus">+214 pts</span>
+          </li>
+          <li>
+            <time class="hist-time">12 oct.</time>
+            <span class="hist-text">Achat antérieur · points acquis</span>
+            <span class="hist-pts plus">+100 pts</span>
+          </li>
+          <li>
+            <time class="hist-time">12 oct.</time>
+            <span class="hist-text">Avantage utilisé sur un achat antérieur</span>
+            <span class="hist-pts minus">−100 pts</span>
+          </li>
+          <li>
+            <time class="hist-time">03 sept.</time>
+            <span class="hist-text">Achat antérieur · points acquis</span>
+            <span class="hist-pts plus">+250 pts</span>
+          </li>
+        </ul>
+
+        <p class="fineprint">Les 100 points utilisés dans l'historique ne constituent pas une réduction sur la nouvelle commande de 216 400 FCFA.</p>
+      </section>
+
+      <!-- Sécurité -->
+      <section class="security" id="parametres" aria-labelledby="secu-title">
+        <div>
+          <h2 id="secu-title">Mot de passe, email et préférences</h2>
+          <p class="muted">Gérez la sécurité de votre compte et vos communications.</p>
+        </div>
+        <a class="link-orange" href="parametres.html">Accéder aux paramètres <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

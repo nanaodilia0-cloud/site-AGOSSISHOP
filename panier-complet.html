@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon panier | AgossiShop</title>
+    <style>
+        :root {
+            --ink: #1b1a2e;
+            --ink-soft: #5d5c6b;
+            --muted: #8a8996;
+            --line: #e7e4df;
+            --surface: #f6f3ef;
+            --accent: #e4572e;
+            --accent-bg: #fff5ee;
+            --success: #0f6b5c;
+            --success-bg: #eaf5f2;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: var(--font);
+            color: var(--ink);
+            background: #fff;
+            font-size: 15px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        h1, h2, h3, p { margin: 0; }
+        button, input, select { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        }
+
+        .page {
+            max-width: 1312px;
+            margin: 0 auto;
+            padding: 32px 64px 64px;
+        }
+
+        /* Fil d'Ariane */
+        .breadcrumb ol { display: flex; gap: 8px; font-size: 13px; color: var(--muted); }
+        .breadcrumb li + li::before { content: "/"; margin-right: 8px; }
+        .breadcrumb a:hover { color: var(--ink); }
+
+        /* En-tête */
+        .head { margin-top: 40px; }
+        .eyebrow { color: var(--accent); font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
+        .head h1 { font-size: 48px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+        .lead { margin-top: 14px; font-size: 17px; color: var(--ink-soft); }
+
+        /* Mise en page */
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 410px;
+            gap: 48px;
+            margin-top: 40px;
+            align-items: start;
+        }
+
+        /* Liste des produits */
+        .cart-head,
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr 150px 130px;
+            align-items: center;
+            gap: 24px;
+        }
+        .cart-head {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--line);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+        .cart-head .col-qty,
+        .cart-head .col-price { text-align: center; }
+        .cart-head .col-price { text-align: right; }
+
+        .cart-item {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .product { display: grid; grid-template-columns: 136px 1fr; gap: 20px; align-items: center; }
+        .product img {
+            width: 136px;
+            height: 136px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            background: var(--surface);
+        }
+        .cat { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+        .product h2 { margin-top: 6px; font-size: 18px; font-weight: 600; line-height: 1.35; }
+        .stock { margin-top: 8px; padding-left: 12px; position: relative; font-size: 13px; color: var(--success); }
+        .stock::before {
+            content: ""; position: absolute; left: 0; top: 50%;
+            width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--success);
+        }
+        .variant { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+        .remove {
+            margin-top: 10px;
+            padding: 0;
+            border: 0;
+            background: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+        .remove:hover { color: var(--accent); }
+
+        /* Quantité */
+        .qty {
+            justify-self: center;
+            display: inline-flex;
+            align-items: center;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .qty button {
+            width: 40px; height: 100%;
+            border: 0; background: none;
+            font-size: 16px;
+        }
+        .qty button:hover { background: var(--surface); }
+        .qty output { min-width: 36px; text-align: center; font-size: 14px; font-weight: 600; }
+
+        .line-price { text-align: right; font-size: 17px; font-weight: 700; }
+
+        /* Livraison */
+        .delivery {
+            margin-top: 32px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+        }
+        .delivery-title {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 22px; font-weight: 700;
+        }
+        .delivery-title svg { color: var(--accent); }
+        .delivery label { display: block; margin-top: 22px; font-size: 13px; font-weight: 600; }
+        .zone-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 8px; }
+        .zone-row select,
+        .zone-row input {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            font-size: 14px;
+        }
+        .btn-outline {
+            height: 50px;
+            padding: 0 24px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .btn-outline:hover { border-color: var(--ink); }
+        .fee-box {
+            margin-top: 16px;
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            background: var(--accent-bg);
+        }
+        .fee-box strong { font-size: 15px; }
+        .fee-box p { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+
+        .continue {
+            display: inline-flex; align-items: center; gap: 8px;
+            margin-top: 28px;
+            font-size: 14px; font-weight: 600;
+        }
+        .continue:hover { color: var(--accent); }
+
+        /* Récapitulatif */
+        .summary {
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            background: var(--accent-bg);
+        }
+        .summary h2 { font-size: 24px; font-weight: 700; }
+        .mini-item {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 14px;
+            align-items: center;
+            margin-top: 18px;
+        }
+        .mini-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; background: #fff; }
+        .mini-item p { font-size: 13px; font-weight: 600; line-height: 1.35; }
+        .mini-item .meta { margin-top: 4px; font-size: 12px; color: var(--ink-soft); font-weight: 400; }
+        .mini-item .price { margin-top: 4px; font-size: 13px; font-weight: 600; }
+
+        .totals { margin-top: 24px; padding-top: 20px; border-top: 1px solid #f0dccd; }
+        .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 14px; color: var(--ink-soft); }
+        .row strong { color: var(--ink); font-weight: 600; }
+        .row + .row { margin-top: 14px; }
+        .row-note { margin-top: 8px; font-size: 12px; color: var(--muted); }
+        .grand-total {
+            margin-top: 22px; padding-top: 20px; border-top: 1px solid #f0dccd;
+            display: flex; justify-content: space-between; align-items: baseline;
+        }
+        .grand-total span { font-size: 16px; font-weight: 600; }
+        .grand-total strong { font-size: 24px; font-weight: 800; }
+
+        .checkout {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%;
+            height: 56px;
+            margin-top: 24px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .checkout:hover { background: #cf4a22; }
+
+        .secure {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--success);
+        }
+
+        .points {
+            margin-top: 16px;
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            background: var(--success-bg);
+        }
+        .points h3 { font-size: 15px; font-weight: 700; color: var(--success); }
+        .points p { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+
+        .mockup-note { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+        /* Focus */
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .page { padding: 24px 32px 48px; }
+            .layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .page { padding: 20px 16px 40px; }
+            .head h1 { font-size: 34px; }
+            .cart-head { display: none; }
+            .cart-item { grid-template-columns: 1fr; gap: 16px; }
+            .qty, .line-price { justify-self: start; text-align: left; }
+            .zone-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+
+    <header class="head">
+        <p class="eyebrow">Encore un petit pas</p>
+        <h1>De belles envies dans votre panier.</h1>
+        <p class="lead">2 articles sélectionnés. Vérifiez votre commande avant de poursuivre.</p>
+    </header>
+
+    <div class="layout">
+
+        <div class="cart">
+
+            <!-- En-tête des colonnes -->
+            <div class="cart-head" aria-hidden="true">
+                <span>Produit</span>
+                <span class="col-qty">Quantité</span>
+                <span class="col-price">Prix</span>
+            </div>
+
+            <!-- Article 1 -->
+            <article class="cart-item">
+                <div class="product">
+                    <img src="images/frige.png" alt="Réfrigérateur 2 portes argenté, 350 L">
+                    <div>
+                        <p class="cat">Électroménager</p>
+                        <h2>Réfrigérateur 2 portes, 350 L</h2>
+                        <p class="stock">En stock</p>
+                        <button class="remove" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+                            Supprimer
+                        </button>
+                    </div>
+                </div>
+
+                <div class="qty" role="group" aria-label="Quantité">
+                    <button type="button" aria-label="Diminuer la quantité">−</button>
+                    <output>1</output>
+                    <button type="button" aria-label="Augmenter la quantité">+</button>
+                </div>
+
+                <p class="line-price">189 900 FCFA</p>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="cart-item">
+                <div class="product">
+                    <img src="images/shoes.png" alt="Sneakers cuir crème et marron">
+                    <div>
+                        <p class="cat">Mode</p>
+                        <h2>Sneakers cuir, collection urbaine</h2>
+                        <p class="stock">En stock</p>
+                        <p class="variant">Coloris crème · Pointure 42 (exemple)</p>
+                        <button class="remove" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+                            Supprimer
+                        </button>
+                    </div>
+                </div>
+
+                <div class="qty" role="group" aria-label="Quantité">
+                    <button type="button" aria-label="Diminuer la quantité">−</button>
+                    <output>1</output>
+                    <button type="button" aria-label="Augmenter la quantité">+</button>
+                </div>
+
+                <p class="line-price">24 500 FCFA</p>
+            </article>
+
+            <!-- Livraison -->
+            <section class="delivery" aria-labelledby="delivery-title">
+                <h2 class="delivery-title" id="delivery-title">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
+                    Où souhaitez-vous être livré ?
+                </h2>
+
+                <form action="#" method="post">
+                    <label for="zone">Ville / zone</label>
+                    <div class="zone-row">
+                        <select id="zone" name="zone">
+                            <option>Cotonou</option>
+                            <option>Porto-Novo</option>
+                            <option>Autre zone</option>
+                        </select>
+                        <button class="btn-outline" type="submit">Calculer les frais</button>
+                    </div>
+                </form>
+
+                <div class="fee-box">
+                    <strong>Cotonou · 2 000 FCFA</strong>
+                    <p>Montant de démonstration à valider. Les frais définitifs dépendent de votre zone de livraison.</p>
+                </div>
+            </section>
+
+            <a class="continue" href="#">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                Continuer mes achats
+            </a>
+        </div>
+
+        <!-- Récapitulatif -->
+        <aside class="summary-wrap" aria-label="Récapitulatif de la commande">
+            <section class="summary">
+                <h2>Votre commande</h2>
+
+                <div class="mini-item">
+                    <img src="images/frige.png" alt="">
+                    <div>
+                        <p>Réfrigérateur 2 portes, 350 L</p>
+                        <p class="meta">Quantité : 1</p>
+                        <p class="price">189 900 FCFA</p>
+                    </div>
+                </div>
+
+                <div class="mini-item">
+                    <img src="images/shoes.png" alt="">
+                    <div>
+                        <p>Sneakers cuir, collection urbaine</p>
+                        <p class="meta">Quantité : 1</p>
+                        <p class="price">24 500 FCFA</p>
+                    </div>
+                </div>
+
+                <div class="totals">
+                    <div class="row">
+                        <span>Sous-total produits</span>
+                        <strong>214 400 FCFA</strong>
+                    </div>
+                    <div class="row">
+                        <span>Livraison · Cotonou</span>
+                        <strong>2 000 FCFA</strong>
+                    </div>
+                    <p class="row-note">Frais de livraison de démonstration, à valider selon la zone.</p>
+                </div>
+
+                <div class="grand-total">
+                    <span>Total</span>
+                    <strong>216 400 FCFA</strong>
+                </div>
+
+                <a class="checkout" href="commande.html">
+                    Valider mon panier
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+
+                <p class="secure">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                    Paiement en ligne sécurisé
+                </p>
+            </section>
+
+            <section class="points">
+                <h3>Vos achats comptent aussi en points.</h3>
+                <p>Ce panier pourrait créditer 214 points après paiement confirmé, sur 214 400 FCFA de produits, hors livraison. Règle de démonstration : 1 point / 1 000 FCFA, arrondi inférieur. Aucune remise fidélité n'est appliquée.</p>
+            </section>
+
+        </aside>
+    </div>
+</main>
+</body>
+</html>
